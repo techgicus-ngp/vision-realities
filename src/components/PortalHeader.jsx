@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { BRAND } from '../constants';
-import { IconLogout, IconVerified } from '../icons';
+import { BRAND, BRAND_NAME_UPPER } from '../constants';
+import { IconLogout } from '../icons';
 
-/** Sticky top bar shared by the associate and guest homes (UI only). */
+/** Floating dark-glass pill header overlaid on the top hero banner. */
 export default function PortalHeader({ user, roleLabel = 'Associate', onSignOut }) {
   const initials = useMemo(() => {
     if (!user?.name) return BRAND.shortName;
@@ -17,43 +17,31 @@ export default function PortalHeader({ user, roleLabel = 'Associate', onSignOut 
   return (
     <header className="pt-header">
       <div className="pt-header-inner">
-        <div className="pt-brand">
-          <div className="pt-brand-lockup">
-            <div className="pt-brand-mark">
-              <img src={BRAND.logoMark} alt="" />
-            </div>
-            <div className="pt-brand-text">
-              <span className="pt-brand-name">{BRAND.name}</span>
-              <span className="pt-brand-sub">{BRAND.tagline || 'Real Estate Development'}</span>
-            </div>
-          </div>
-
-          <span className="pt-divider" aria-hidden="true" />
-
-          <span className="pt-chip">
-            <IconVerified size={16} />
-            <span>{BRAND.portalLabel}</span>
-          </span>
+        <div className="pt-brand-pill">
+          <span className="pt-brand-dot" aria-hidden="true" />
+          <span className="pt-brand-pill-name">{BRAND_NAME_UPPER}</span>
+          <span className="pt-brand-sep" aria-hidden="true">·</span>
+          <span className="pt-brand-pill-role">{roleLabel.toUpperCase()}</span>
         </div>
 
         <div className="pt-user">
           <div className="pt-user-chip">
             <span className="pt-avatar" aria-hidden="true">{initials}</span>
             <div className="pt-user-meta">
+              <span className="pt-user-role">Signed in as</span>
               <strong className="pt-user-name">{user?.name}</strong>
-              <span className="pt-user-role">{roleLabel}</span>
             </div>
           </div>
 
           <button
             type="button"
-            className="pt-btn pt-btn-secondary pt-signout"
+            className="pt-btn pt-signout"
             onClick={onSignOut}
-            title="Sign Out"
-            aria-label="Sign Out"
+            title="Sign out"
+            aria-label="Sign out"
           >
-            <IconLogout size={18} />
-            <span className="pt-signout-text">Sign Out</span>
+            <IconLogout size={16} />
+            <span className="pt-signout-text">Sign out</span>
           </button>
         </div>
       </div>

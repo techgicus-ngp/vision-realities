@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSession } from '../context/SessionContext';
 import MapsTab, { useAllowedMaps } from './MapsTab';
-import PortalHeader from '../components/PortalHeader';
+import DashboardHero, { DashboardTopBand } from '../components/DashboardHero';
 import { BRAND, BRAND_NAME_UPPER } from '../constants';
 import { IconMap } from '../icons';
 
@@ -12,8 +12,6 @@ import { IconMap } from '../icons';
 // import { formatCurrency } from '../utils/format';
 // import { IconCamera, IconDoc } from '../icons';
 
-// Banner / logo / brand name all come from .env (VITE_APP_BANNER, VITE_APP_LOGO, VITE_APP_NAME).
-const BANNER_SRC = BRAND.banner;
 const BRAND_NAME = BRAND_NAME_UPPER;
 
 const TABS = [
@@ -25,7 +23,6 @@ const TABS = [
 export default function EmployeeHome() {
   const { user, signOut } = useSession();
   const [tab, setTab] = useState('maps');
-  const [bannerError, setBannerError] = useState(!BANNER_SRC);
 
   const mapsState = useAllowedMaps();
   // const qState = useEmployeeQuotations(user.uid);
@@ -41,70 +38,40 @@ export default function EmployeeHome() {
 
   return (
     <div className="page li-portal-page">
-      {/* ================= TOP BAR ================= */}
-      <PortalHeader user={user} roleLabel="Associate" onSignOut={signOut} />
+      {/* ================= FULL-BLEED BANNER + OVERLAY PILLS ================= */}
+      <DashboardTopBand user={user} roleLabel="Associate" onSignOut={signOut} />
 
       <div className="pt-shell">
-        {/* ================= HERO: greeting + KPI ================= */}
-        <section className="pt-hero" aria-labelledby="portal-greeting">
-          <div className="pt-hero-copy">
-            <div className="pt-eyebrow-row">
-              <span className="pt-dot" aria-hidden="true" />
-              <span className="pt-eyebrow">{BRAND_NAME} · {BRAND.portalLabel.toUpperCase()}</span>
+        {/* ================= GREETING + KPI ================= */}
+        <DashboardHero
+          headingId="portal-greeting"
+          eyebrow={`${BRAND_NAME} · ${BRAND.portalLabel.toUpperCase()}`}
+          title={`Welcome back, ${user?.name}`}
+          subtitle="Manage interactive site layouts, parcel inventories, and road networks across your active developments."
+          maps={mapsState.maps}
+          loading={mapsState.loading}
+          isGuestView={false}
+        />
+
+        {/* QUOTATIONS KPI cards — disabled for now
+        <div className="pt-kpis">
+          <div className="pt-kpi">
+            <div className="pt-kpi-body">
+              <span className="pt-kpi-label">Quotations</span>
+              <div className="pt-kpi-line"><strong>{list.length}</strong><span>Generated proposals</span></div>
             </div>
-            <h1 id="portal-greeting" className="pt-display">Hello, {user?.name}</h1>
-            <p className="pt-lede">
-              Access interactive site layout maps, parcel inventories, and road networks across your
-              active developments.
-            </p>
+            <div className="pt-kpi-icon"><IconDoc size={24} /></div>
           </div>
 
-          <div className="pt-kpis">
-            {/* QUOTATIONS KPI cards — disabled for now
-            <div className="pt-kpi">
-              <div className="pt-kpi-body">
-                <span className="pt-kpi-label">Quotations</span>
-                <div className="pt-kpi-line"><strong>{list.length}</strong><span>Generated proposals</span></div>
-              </div>
-              <div className="pt-kpi-icon"><IconDoc size={24} /></div>
+          <div className="pt-kpi">
+            <div className="pt-kpi-body">
+              <span className="pt-kpi-label">Total Value</span>
+              <div className="pt-kpi-line"><strong title={formatCurrency(total)}>{formatCurrency(total)}</strong><span>Pipeline volume</span></div>
             </div>
-
-            <div className="pt-kpi">
-              <div className="pt-kpi-body">
-                <span className="pt-kpi-label">Total Value</span>
-                <div className="pt-kpi-line"><strong title={formatCurrency(total)}>{formatCurrency(total)}</strong><span>Pipeline volume</span></div>
-              </div>
-              <div className="pt-kpi-icon"><span className="li-currency-glyph">₹</span></div>
-            </div>
-            */}
-
-            <div className="pt-kpi">
-              <div className="pt-kpi-body">
-                <span className="pt-kpi-label">Layout Maps</span>
-                <div className="pt-kpi-line">
-                  <strong>{mapCount}</strong>
-                  <span>Active site layout{mapCount === 1 ? '' : 's'}</span>
-                </div>
-              </div>
-              <div className="pt-kpi-icon">
-                <IconMap size={24} />
-              </div>
-            </div>
+            <div className="pt-kpi-icon"><span className="li-currency-glyph">₹</span></div>
           </div>
-        </section>
-
-        {/* Optional banner artwork (only when VITE_APP_BANNER is set in .env) */}
-        {!bannerError && (
-          <div className="pt-banner">
-            <img
-              src={BANNER_SRC}
-              alt={BRAND.name}
-              className="pt-banner-img"
-              decoding="async"
-              onError={() => setBannerError(true)}
-            />
-          </div>
-        )}
+        </div>
+        */}
 
         {/* Tabs — only drawn once there is more than one workspace */}
         {TABS.length > 1 && (

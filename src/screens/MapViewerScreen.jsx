@@ -333,17 +333,17 @@ export default function MapViewerScreen({ publicView = false }) {
         .ref-icon-btn:hover { border-color: ${ACCENT}; background: #fff; color: ${ACCENT}; }
         .ref-icon-btn:focus-visible { outline: 2px solid #B08D57; outline-offset: 2px; }
 
-        .mv-status-legend { position: absolute; left: 12px; bottom: 12px; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 13px; max-width: calc(100vw - 220px); box-sizing: border-box; background: ${PANEL}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid ${HAIR}; border-radius: 12px; box-shadow: 0 10px 30px rgba(27, 28, 25, 0.16); pointer-events: none; }
-        .mv-status-item { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .mv-status-legend { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; width: fit-content; max-width: calc(100vw - 180px); box-sizing: border-box; background: ${PANEL}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid ${HAIR}; border-radius: 12px; box-shadow: 0 10px 30px rgba(27, 28, 25, 0.16); pointer-events: none; }
+        .mv-status-item { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .mv-status-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid ${HAIR}; box-sizing: border-box; }
         .mv-status-label { font: 500 12px/1 ${SANS}; color: ${INK}; white-space: nowrap; }
         .mv-status-count { font: 500 11px/1 ${MONO}; color: ${MUTED}; background: ${SOFT}; padding: 3px 6px; border-radius: 5px; }
 
         /* PlanMap's own Filters button sits just under the top bar on a desktop and
-           drops to the bottom-left on a tablet or phone. */
+           drops to the bottom-left above the legend on a tablet or phone. */
         .filter-toggle-btn { position: absolute; top: var(--mh-block); left: 12px; z-index: 6; }
         @media (max-width: 1024px) {
-          .filter-toggle-btn { top: auto; bottom: 50px; left: 12px; }
+          .filter-toggle-btn { top: auto; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 12px; }
         }
         @media (max-width: 768px) {
           .ref-map-page { --mh-block: 66px; }
@@ -351,7 +351,8 @@ export default function MapViewerScreen({ publicView = false }) {
           .ref-logo { width: 32px; height: 32px; }
           .ref-icon-btn { width: 34px; height: 34px; }
           .ref-title { font-size: 14px; max-width: 52vw; }
-          .mv-status-legend { left: 8px; right: 8px; bottom: 8px; max-width: none; flex-wrap: nowrap; overflow-x: auto; padding: 6px 10px; border-radius: 10px; gap: 6px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; pointer-events: auto; }
+          .filter-toggle-btn { bottom: calc(52px + env(safe-area-inset-bottom, 0px)); left: 8px; }
+          .mv-status-legend { left: 8px; right: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: fit-content; max-width: calc(100vw - 140px); flex-wrap: nowrap; overflow-x: auto; padding: 7px 10px; border-radius: 10px; gap: 8px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; pointer-events: auto; }
           .mv-status-legend::-webkit-scrollbar { display: none; }
           .mv-status-item { gap: 5px; }
         }

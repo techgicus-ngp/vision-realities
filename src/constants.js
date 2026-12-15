@@ -50,7 +50,7 @@ export const BRAND = {
   tagline: env('VITE_APP_TAGLINE'),
   logo: env('VITE_APP_LOGO', '/logo.png'),
   logoMark: env('VITE_APP_LOGO_MARK', '/logo-mark.png'),
-  banner: env('VITE_APP_BANNER'),
+  banner: env('VITE_APP_BANNER', '/assets/vrg-banner.jpg'),
   address: env('VITE_COMPANY_ADDRESS'),
   phone: env('VITE_COMPANY_PHONE'),
 };

@@ -5,30 +5,8 @@ import { HAIR, SANS } from '../../theme/tokens';
 /* The switch itself */
 function Switch({ on }) {
   return (
-    <span
-      style={{
-        width: 44,
-        height: 24,
-        borderRadius: 999,
-        flex: '0 0 auto',
-        background: on ? '#A5D0B9' : 'rgba(255,255,255,0.22)',
-        transition: 'background 160ms ease',
-        display: 'block',
-        position: 'relative',
-      }}
-    >
-      <span
-        style={{
-          position: 'absolute',
-          top: 3,
-          left: on ? 23 : 3,
-          width: 18,
-          height: 18,
-          borderRadius: '50%',
-          background: '#FFFFFF',
-          transition: 'left 160ms ease',
-        }}
-      />
+    <span className={`map-switch ${on ? 'is-on' : ''}`}>
+      <span className="map-switch-knob" />
     </span>
   );
 }
@@ -44,7 +22,7 @@ function Toggle({ label, on, onChange }) {
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: 14,
+        gap: 12,
         font: `500 14px/1 ${SANS}`,
         color: '#E4E2DD',
         background: 'rgba(19,20,17,0.88)',
@@ -52,7 +30,7 @@ function Toggle({ label, on, onChange }) {
         WebkitBackdropFilter: 'blur(14px)',
         border: `1px solid ${HAIR}`,
         borderRadius: 12,
-        padding: '12px 16px',
+        padding: '10px 14px',
         cursor: 'pointer',
       }}
     >
@@ -90,43 +68,81 @@ export default function MapToggles({
 
   return (
     <>
-      {/* Mobile responsive CSS */}
       <style>
         {`
-          @media (max-width: 600px) {
+          .map-toggles-wrap {
+            position: absolute;
+            right: ${right}px;
+            bottom: calc(${bottom}px + env(safe-area-inset-bottom, 0px));
+            z-index: 8;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+          }
+          .map-switch {
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            flex: 0 0 auto;
+            background: rgba(255,255,255,0.22);
+            transition: background 160ms ease;
+            display: block;
+            position: relative;
+          }
+          .map-switch.is-on {
+            background: #A5D0B9;
+          }
+          .map-switch-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            transition: left 160ms ease;
+          }
+          .map-switch.is-on .map-switch-knob {
+            left: 23px;
+          }
+
+          @media (max-width: 1024px) {
+            .map-toggles-wrap {
+              right: 12px;
+              bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            }
+          }
+
+          @media (max-width: 768px) {
+            .map-toggles-wrap {
+              right: 8px;
+              bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+            }
             .map-toggle {
               gap: 8px !important;
-              font-size: 11px !important;
-              padding: 7px 9px !important;
-              border-radius: 8px !important;
+              font-size: 12px !important;
+              padding: 7px 10px !important;
+              border-radius: 10px !important;
             }
-
-            .map-toggle span {
-              width: 32px !important;
-              height: 18px !important;
+            .map-switch {
+              width: 34px;
+              height: 18px;
             }
-
-            .map-toggle span span {
-              width: 14px !important;
-              height: 14px !important;
-              top: 2px !important;
+            .map-switch-knob {
+              width: 14px;
+              height: 14px;
+              top: 2px;
+              left: 2px;
+            }
+            .map-switch.is-on .map-switch-knob {
+              left: 18px;
             }
           }
         `}
       </style>
 
-      <div
-        style={{
-          position: 'absolute',
-          right,
-          bottom,
-          zIndex: 6,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-end',
-          gap: 10,
-        }}
-      >
+      <div className="map-toggles-wrap">
         {/* <Toggle
           label="Numbers"
           on={showNumbers}
